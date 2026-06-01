@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Portfolio of Gampala Vishwam - AI & ML Student, Python Developer, and Software Testing Enthusiast. Explore my projects, certifications, and technical skill set.">
+  <meta name="keywords" content="Gampala Vishwam, Vishwam Gampala, AI ML Student, Python Developer, Software Testing, APSSDC Intern, IBM Intern, Portfolio Website">
+  <meta name="author" content="Gampala Vishwam">
+  
+  <title>Gampala Vishwam | AI & ML Student & Developer Portfolio</title>
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Boxicons for Modern Web Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Particle Network & Neon Blur Blobs -->
+  <canvas id="canvas-particles"></canvas>
+  <div class="bg-glow-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ==========================================
+     HEADER & NAVIGATION
+     ========================================== -->
+  <header id="header">
+    <div class="navbar-container">
+      <a href="#home" class="logo">
+        <i class='bx bx-brain'></i>
+        <span>Gampala Vishwam</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Action Utilities: Theme Toggle & Hamburger -->
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode">
+          <i class='bx bx-moon'></i>
+          <i class='bx bx-sun'></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <i class='bx bx-menu'></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+     HERO SECTION
+     ========================================== -->
+  <section id="home">
+    <div class="section-container hero-grid">
+      <div class="hero-text reveal-element revealed">
+        <h4>WELCOME TO MY SPACE</h4>
+        <h1>Hi, I'm <span class="text-gradient">Gampala Vishwam</span></h1>
+        <div class="hero-subtitle">
+          <span id="typing-text"></span><span class="typing-cursor">|</span>
+        </div>
+        <p>
+          I am a highly motivated and detail-oriented B.Tech student specializing in Artificial Intelligence and Machine Learning. Passionate about solving real-world challenges, my focus lies in crafting robust Python systems, designing intelligent web pages, and performing end-to-end software quality assurance.
+        </p>
+        <div class="hero-buttons">
+          <a href="#resume" class="btn btn-primary">
+            <i class='bx bx-download'></i> Download Resume
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class='bx bx-send'></i> Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-container reveal-element revealed">
+        <div class="profile-hex-wrap">
+          <div class="profile-glow-ring"></div>
+          <div class="profile-ring">
+            <img src="vishwam.jpg" alt="Gampala Vishwam" class="profile-photo" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Vishwam'">
+          </div>
+          <!-- Animated Badges Floating Around Image -->
+          <div class="floating-badge badge-1">
+            <i class='bx bxl-python'></i>
+            <span>Python Core</span>
+          </div>
+          <div class="floating-badge badge-2">
+            <i class='bx bxl-aws'></i>
+            <span>AWS Cloud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     ABOUT SECTION
+     ========================================== -->
+  <section id="about">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>About Me</h2>
+        <p>A glimpse into my core background, career aspirations, and fundamental personal values.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-info reveal-element">
+          <h3>Pioneering AI & Cloud Architectures</h3>
+          <p>
+            As a Computer Science & Engineering student focused on AI & ML, I specialize in looking beyond syntax to understand how data pipelines and cloud infrastructures interact. I hold active theoretical and applied knowledge in developing artificial intelligence interfaces, integrating cloud workflows, and testing applications to perfection.
+          </p>
+          <p>
+            My objective is to secure an entry-level position at a growth-centric organization where I can leverage my academic foundations in AI, cloud-native deployments, and test methodologies to build next-generation scalable architectures.
+          </p>
+          <p>
+            Outside of engineering code, I dedicate my hours to acquiring professional certifications, diving deep into online courses, gaming, and exploring technological content on YouTube.
+          </p>
+        </div>
+
+        <div class="strengths-grid">
+          <!-- Strength 1 -->
+          <div class="glass-card strength-card reveal-element">
+            <div class="strength-icon">
+              <i class='bx bx-bolt-circle'></i>
+            </div>
+            <h4>Quick Learner</h4>
+            <p>Adept at grasping novel tech stacks, frameworks, and deployment methods rapidly.</p>
+          </div>
+          <!-- Strength 2 -->
+          <div class="glass-card strength-card reveal-element">
+            <div class="strength-icon">
+              <i class='bx bx-brightness-half'></i>
+            </div>
+            <h4>Problem Solver</h4>
+            <p>Approaching bugs and data modeling challenges with analytical and structural logic.</p>
+          </div>
+          <!-- Strength 3 -->
+          <div class="glass-card strength-card reveal-element">
+            <div class="strength-icon">
+              <i class='bx bx-group'></i>
+            </div>
+            <h4>Team Collaborator</h4>
+            <p>Thriving inside collaborative, cross-functional sprints to reach target key results.</p>
+          </div>
+          <!-- Strength 4 -->
+          <div class="glass-card strength-card reveal-element">
+            <div class="strength-icon">
+              <i class='bx bx-run'></i>
+            </div>
+            <h4>Self-Motivated</h4>
+            <p>Constantly driving personal growth through hands-on side projects and certifications.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     SKILLS SECTION
+     ========================================== -->
+  <section id="skills">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>My Skill Set</h2>
+        <p>My technical spectrum ranging from programming languages to intelligence pipelines and cloud services.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Skill 1 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxl-python'></i>
+          </div>
+          <h4>Python</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="90"></div>
+          </div>
+        </div>
+        <!-- Skill 2 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxl-html5'></i>
+          </div>
+          <h4>HTML</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="95"></div>
+          </div>
+        </div>
+        <!-- Skill 3 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxl-css3'></i>
+          </div>
+          <h4>CSS</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="85"></div>
+          </div>
+        </div>
+        <!-- Skill 4 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bx-bug'></i>
+          </div>
+          <h4>Software Testing</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="80"></div>
+          </div>
+        </div>
+        <!-- Skill 5 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxl-aws'></i>
+          </div>
+          <h4>AWS Cloud</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="75"></div>
+          </div>
+        </div>
+        <!-- Skill 6 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxs-cloud'></i>
+          </div>
+          <h4>IBM Cloud</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="70"></div>
+          </div>
+        </div>
+        <!-- Skill 7 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bxl-github'></i>
+          </div>
+          <h4>Git & GitHub</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="85"></div>
+          </div>
+        </div>
+        <!-- Skill 8 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bx-network-chart'></i>
+          </div>
+          <h4>NLP</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="75"></div>
+          </div>
+        </div>
+        <!-- Skill 9 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bx-microphone'></i>
+          </div>
+          <h4>Speech Recognition</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="80"></div>
+          </div>
+        </div>
+        <!-- Skill 10 -->
+        <div class="glass-card skill-card reveal-element">
+          <div class="skill-icon-wrap">
+            <i class='bx bx-data'></i>
+          </div>
+          <h4>CRUD Operations</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="85"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     PROJECTS SECTION
+     ========================================== -->
+  <section id="projects">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>Featured Projects</h2>
+        <p>Practical proof of my capabilities. Designed, built, and tested with performance in mind.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="glass-card project-card reveal-element">
+          <div class="project-banner">
+            <i class='bx bx-bot'></i>
+          </div>
+          <div class="project-body">
+            <h3>MAX – Virtual Personal Assistant</h3>
+            <p>
+              An intelligent, responsive Python-based virtual assistant. MAX leverages core NLP pipelines and localized speech recognition frameworks to comprehend voice input, parse syntax, and automate diverse operating system tasks seamlessly.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">NLP</span>
+              <span class="tech-tag">Speech Recognition</span>
+              <span class="tech-tag">Automation</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/vishwamg45" target="_blank" class="btn btn-secondary">
+                <i class='bx bxl-github'></i> Codebase
+              </a>
+              <a href="#" class="btn btn-primary">
+                <i class='bx bx-play-circle'></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card project-card reveal-element">
+          <div class="project-banner">
+            <i class='bx bx-library'></i>
+          </div>
+          <div class="project-body">
+            <h3>Digital Library Management</h3>
+            <p>
+              A robust, structured web portal built using Python and SQLite backend. The system features multi-level user authentication, dynamic search indices, and complete transactional CRUD routines to manage and track global book inventories effortlessly.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">CRUD</span>
+              <span class="tech-tag">Authentication</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/vishwamg45" target="_blank" class="btn btn-secondary">
+                <i class='bx bxl-github'></i> Codebase
+              </a>
+              <a href="#" class="btn btn-primary">
+                <i class='bx bx-play-circle'></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     INTERNSHIP & EXPERIENCE SECTION
+     ========================================== -->
+  <section id="experience">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>Experience & Timeline</h2>
+        <p>My professional internship pathway, proving real-world immersion inside cloud and testing environments.</p>
+      </div>
+
+      <div class="experience-layout">
+        <div class="timeline">
+          <!-- Item 1 -->
+          <div class="timeline-item reveal-element">
+            <div class="timeline-dot"></div>
+            <div class="glass-card timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3>Generative AI Intern</h3>
+                  <span class="timeline-company">IBM Cloud</span>
+                </div>
+                <span class="timeline-date">Jun 2025 - Present</span>
+              </div>
+              <p class="timeline-desc">
+                Engaged in developing custom prompt optimization techniques and integrating Generative AI APIs into scalable cloud microservices. Focused on cloud orchestration, semantic search engines, and prompt engineering using IBM WatsonX.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item reveal-element">
+            <div class="timeline-dot"></div>
+            <div class="glass-card timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3>AWS Cloud & DevOps Intern</h3>
+                  <span class="timeline-company">APSSDC</span>
+                </div>
+                <span class="timeline-date">Jan 2025 - Apr 2025</span>
+              </div>
+              <p class="timeline-desc">
+                Deployed web applications on EC2 architectures, orchestrated CI/CD pipelines utilizing AWS CodePipeline, and managed scalable databases on Amazon RDS. Gained deep knowledge of infrastructure-as-code principles.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item reveal-element">
+            <div class="timeline-dot"></div>
+            <div class="glass-card timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3>Software Tester Intern</h3>
+                  <span class="timeline-company">HQL EduTech</span>
+                </div>
+                <span class="timeline-date">Sep 2024 - Dec 2024</span>
+              </div>
+              <p class="timeline-desc">
+                Conducted manual and automated UI testing suites on web-based products, logging bugs and drafting rigorous test cases. Coordinated directly with developers to resolve issues and enhance usability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     RESUME SECTION
+     ========================================== -->
+  <section id="resume">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>Curriculum Vitae</h2>
+        <p>Get a comprehensive look at my education, technical competencies, and professional background.</p>
+      </div>
+
+      <div class="resume-layout">
+        <div class="resume-info reveal-element">
+          <h3>Ready for Professional Collaboration</h3>
+          <p>
+            My resume lists my detailed educational background (Diploma in Computer Engineering and B.Tech in AI & ML), complete internship records, specialized course projects, and key leadership accomplishments.
+          </p>
+          <p>
+            You can preview the document model or click below to directly download a high-quality copy for review and archives.
+          </p>
+          <a href="Vishwam_Resume_Professional (1).docx" download class="btn btn-primary reveal-element">
+            <i class='bx bx-cloud-download'></i> Download Word Doc
+          </a>
+        </div>
+
+        <div class="glass-card resume-card reveal-element">
+          <div class="resume-preview-box">
+            <i class='bx bxs-file-doc'></i>
+            <span>Vishwam_Resume_Professional (1).docx</span>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Word Document</p>
+          </div>
+          <a href="Vishwam_Resume_Professional (1).docx" download class="btn btn-secondary" style="width: 100%;">
+            <i class='bx bx-download'></i> Download Document
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     CONTACT SECTION
+     ========================================== -->
+  <section id="contact">
+    <div class="section-container">
+      <div class="section-header reveal-element">
+        <h2>Get In Touch</h2>
+        <p>Feel free to reach out for internship inquiries, project collaborations, or general technical chatter.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <!-- Card 1 -->
+          <div class="glass-card contact-card reveal-element">
+            <div class="contact-icon">
+              <i class='bx bx-envelope'></i>
+            </div>
+            <div class="contact-details">
+              <h4>Email Me</h4>
+              <p><a href="mailto:vishwamg45@gmail.com">vishwamg45@gmail.com</a></p>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="glass-card contact-card reveal-element">
+            <div class="contact-icon">
+              <i class='bx bx-phone-call'></i>
+            </div>
+            <div class="contact-details">
+              <h4>Call Me</h4>
+              <p><a href="tel:7661023735">7661023735</a></p>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="glass-card contact-card reveal-element">
+            <div class="contact-icon">
+              <i class='bx bx-map'></i>
+            </div>
+            <div class="contact-details">
+              <h4>Location</h4>
+              <p>Rajahmundry, AP - 533105</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="glass-card contact-form reveal-element" id="contactForm" novalidate>
+          <div class="form-alert" id="formSuccessAlert">
+            <i class='bx bx-check-circle'></i>
+            <span>Thank you! Your message was sent successfully.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="form-name" class="form-label">Full Name</label>
+            <input type="text" id="form-name" class="form-control" placeholder="Your Name" required>
+            <span class="error-message">Please enter your full name.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="form-email" class="form-label">Email Address</label>
+            <input type="email" id="form-email" class="form-control" placeholder="example@domain.com" required>
+            <span class="error-message">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="form-subject" class="form-label">Subject</label>
+            <input type="text" id="form-subject" class="form-control" placeholder="Collaboration / Job Offer" required>
+            <span class="error-message">Please specify a subject.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="form-message" class="form-label">Your Message</label>
+            <textarea id="form-message" class="form-control" placeholder="How can I assist you?" required></textarea>
+            <span class="error-message">Please enter your message.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class='bx bx-send'></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     FOOTER
+     ========================================== -->
+  <footer>
+    <div class="footer-socials">
+      <a href="https://github.com/vishwamg45" target="_blank" class="footer-social-link" aria-label="GitHub">
+        <i class='bx bxl-github'></i>
+      </a>
+      <a href="https://www.linkedin.com/in/vishwam-gampala-595651290" target="_blank" class="footer-social-link" aria-label="LinkedIn">
+        <i class='bx bxl-linkedin'></i>
+      </a>
+      <a href="mailto:vishwamg45@gmail.com" class="footer-social-link" aria-label="Email">
+        <i class='bx bx-envelope'></i>
+      </a>
+    </div>
+    <p class="footer-text">&copy; 2026 Gampala Vishwam. All Rights Reserved.</p>
+    <p class="footer-subtext">Made with ❤️ by Vishwam</p>
+  </footer>
+
+  <!-- ==========================================
+     EXTRA FLOATING WIDGETS
+     ========================================== -->
+  <!-- Left-floating Social Bar -->
+  <div class="floating-socials">
+    <a href="https://github.com/vishwamg45" target="_blank" class="floating-social-link" aria-label="GitHub">
+      <i class='bx bxl-github'></i>
+    </a>
+    <a href="https://www.linkedin.com/in/vishwam-gampala-595651290" target="_blank" class="floating-social-link" aria-label="LinkedIn">
+      <i class='bx bxl-linkedin'></i>
+    </a>
+    <a href="mailto:vishwamg45@gmail.com" class="floating-social-link" aria-label="Email">
+      <i class='bx bx-envelope'></i>
+    </a>
+  </div>
+
+  <!-- Scroll-to-Top Button -->
+  <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to Top">
+    <i class='bx bx-chevrons-up'></i>
+  </button>
+
+  <!-- JavaScript Link -->
+  <script src="script.js"></script>
+</body>
+</html>
