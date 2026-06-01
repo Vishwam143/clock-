@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Premium Time Suite</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AURA is a premium glassmorphism time application with active alarms, digital/analog clock dashboard, custom audio synthesizer, high-precision stopwatch, and countdown timer.">
+    <meta name="keywords" content="alarm clock, online stopwatch, countdown timer, glassmorphism, portfolio web application, web audio synth">
+    <meta name="author" content="Vishwam">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-nebula">
+    <!-- Ambient Animated Background Gradients -->
+    <div class="ambient-glow" id="ambient-glow"></div>
+    <div class="ambient-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-nav">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h1 class="brand-name">AURA</h1>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="clock" id="nav-clock-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Clock</span>
+                </button>
+                <button class="nav-btn" data-tab="alarms" id="nav-alarms-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        <path d="M2 2l20 20" class="alarm-badge-off" style="display:none;"></path>
+                    </svg>
+                    <span>Alarms</span>
+                    <span class="active-alarms-badge" id="active-alarms-count" style="display:none;">0</span>
+                </button>
+                <button class="nav-btn" data-tab="stopwatch" id="nav-stopwatch-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 15 15"></polyline>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="M4.93 4.93l1.41 1.41"></path>
+                        <path d="M17.66 17.66l1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="M6.34 17.66l-1.41 1.41"></path>
+                        <path d="M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <span>Stopwatch</span>
+                </button>
+                <button class="nav-btn" data-tab="timer" id="nav-timer-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Timer</span>
+                </button>
+                <button class="nav-btn" data-tab="settings" id="nav-settings-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <span class="version-label">AURA v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Display Content Area -->
+        <main class="main-content">
+            <!-- Mobile Top Bar Header -->
+            <header class="mobile-header">
+                <div class="brand">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="brand-name">AURA</span>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-trigger">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </div>
+            </header>
+
+            <!-- TAB 1: CLOCK -->
+            <section class="tab-panel active" id="tab-clock">
+                <div class="panel-header">
+                    <h2 class="panel-title">World Time Suite</h2>
+                    <p class="panel-subtitle">Elegant digital and analog visualization of local time.</p>
+                </div>
+
+                <div class="clock-display-grid">
+                    <!-- Digital Clock Card -->
+                    <div class="glass-card clock-card digital-clock-container">
+                        <div class="clock-controls">
+                            <span class="clock-format-indicator" id="clock-format">24-Hour</span>
+                            <div class="toggle-switch-wrapper">
+                                <label class="switch">
+                                    <input type="checkbox" id="format-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="time-readout" id="digital-time">00:00:00</div>
+                        <div class="date-readout" id="digital-date">Monday, January 1, 2026</div>
+                        <div class="timezone-readout" id="timezone-label">UTC +05:30 (Indian Standard Time)</div>
+                    </div>
+
+                    <!-- Analog Clock Card -->
+                    <div class="glass-card clock-card analog-clock-container">
+                        <div class="analog-clock-face">
+                            <svg class="analog-clock" viewBox="0 0 200 200" id="analog-clock-svg">
+                                <defs>
+                                    <!-- Radial Glow for clock hub -->
+                                    <radialGradient id="center-glow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="var(--accent-color)" stop-opacity="1" />
+                                        <stop offset="100%" stop-color="var(--accent-color)" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                                <!-- Face Ring -->
+                                <circle cx="100" cy="100" r="95" class="clock-outer-ring" />
+                                <circle cx="100" cy="100" r="92" class="clock-inner-face" />
+                                
+                                <!-- Clock Ticks -->
+                                <g id="clock-ticks"></g>
+                                
+                                <!-- Numbers -->
+                                <text x="100" y="24" class="clock-number">12</text>
+                                <text x="178" y="105" class="clock-number">3</text>
+                                <text x="100" y="184" class="clock-number">6</text>
+                                <text x="22" y="105" class="clock-number">9</text>
+                                
+                                <!-- Clock Hands -->
+                                <line x1="100" y1="100" x2="100" y2="55" class="hand hour-hand" id="hour-hand" />
+                                <line x1="100" y1="100" x2="100" y2="40" class="hand minute-hand" id="minute-hand" />
+                                <line x1="100" y1="100" x2="100" y2="35" class="hand second-hand" id="second-hand" />
+                                
+                                <!-- Center Hub -->
+                                <circle cx="100" cy="100" r="8" fill="url(#center-glow)" />
+                                <circle cx="100" cy="100" r="4" class="center-cap" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ALARMS -->
+            <section class="tab-panel" id="tab-alarms">
+                <div class="panel-header">
+                    <h2 class="panel-title">Active Alarms</h2>
+                    <p class="panel-subtitle">Configure intelligent alerts with custom synth tones.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Alarm Creator Form -->
+                    <div class="glass-card form-card">
+                        <h3 class="card-title">Set New Alarm</h3>
+                        <form id="alarm-form" class="suite-form" onsubmit="return false;">
+                            <div class="time-picker-row">
+                                <div class="picker-group">
+                                    <label for="alarm-hour">Hour</label>
+                                    <select id="alarm-hour" class="styled-select"></select>
+                                </div>
+                                <div class="picker-separator">:</div>
+                                <div class="picker-group">
+                                    <label for="alarm-minute">Minute</label>
+                                    <select id="alarm-minute" class="styled-select"></select>
+                                </div>
+                                <div class="picker-separator">:</div>
+                                <div class="picker-group">
+                                    <label for="alarm-second">Second</label>
+                                    <select id="alarm-second" class="styled-select"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="alarm-label">Custom Message</label>
+                                <input type="text" id="alarm-label" class="styled-input" placeholder="Wake up! Time to shine..." maxlength="40">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="alarm-tone">Alarm Tone Synthesizer</label>
+                                <select id="alarm-tone" class="styled-select-full">
+                                    <option value="chime">Nebula Chime (Pure & Elegant)</option>
+                                    <option value="digital">Digital Pulse (Repeating Alert)</option>
+                                    <option value="melodic">Retro Arpeggio (Energetic Synth)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary" id="btn-set-alarm">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Add Alarm</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Alarm Active List -->
+                    <div class="glass-card list-card">
+                        <div class="list-card-header">
+                            <h3 class="card-title">Alarm Schedule</h3>
+                            <button class="btn btn-text btn-small" id="btn-clear-all-alarms">Clear All</button>
+                        </div>
+                        
+                        <div class="alarms-list-container" id="alarms-list">
+                            <!-- Empty State -->
+                            <div class="empty-state" id="alarms-empty-state">
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                    </svg>
+                                </div>
+                                <p class="empty-text">No active alarms. Use the selector on the left to set an alarm.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: STOPWATCH -->
+            <section class="tab-panel" id="tab-stopwatch">
+                <div class="panel-header">
+                    <h2 class="panel-title">Precision Stopwatch</h2>
+                    <p class="panel-subtitle">Millisecond-accurate tracker for high-performance profiling.</p>
+                </div>
+
+                <div class="stopwatch-layout">
+                    <!-- Main Stopwatch Counter -->
+                    <div class="glass-card stopwatch-display-card">
+                        <div class="stopwatch-readout" id="stopwatch-time">00:00:00<span class="stopwatch-ms">.00</span></div>
+                        
+                        <div class="stopwatch-controls">
+                            <button class="btn btn-secondary" id="btn-stopwatch-lap" disabled>
+                                <span>Lap / Split</span>
+                            </button>
+                            <button class="btn btn-primary btn-success" id="btn-stopwatch-start">
+                                <span>Start</span>
+                            </button>
+                            <button class="btn btn-danger" id="btn-stopwatch-reset" disabled>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lap Times Container -->
+                    <div class="glass-card lap-card">
+                        <div class="list-card-header">
+                            <h3 class="card-title">Recorded Laps</h3>
+                            <button class="btn btn-text btn-small" id="btn-clear-laps" disabled>Reset Logs</button>
+                        </div>
+
+                        <div class="laps-list-wrapper">
+                            <table class="laps-table" id="laps-table" style="display: none;">
+                                <thead>
+                                    <tr>
+                                        <th>Lap</th>
+                                        <th>Split Time</th>
+                                        <th>Delta</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="laps-list-body">
+                                </tbody>
+                            </table>
+                            <div class="empty-state" id="laps-empty-state">
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 15 15"></polyline>
+                                    </svg>
+                                </div>
+                                <p class="empty-text">No laps recorded yet. Click Start then Lap.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: TIMER -->
+            <section class="tab-panel" id="tab-timer">
+                <div class="panel-header">
+                    <h2 class="panel-title">Visual Countdown</h2>
+                    <p class="panel-subtitle">Radial progression timer with customizable quick-start configurations.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Timer Core Controls -->
+                    <div class="glass-card timer-main-card">
+                        <!-- Circular Progress Container -->
+                        <div class="timer-visual-container">
+                            <svg class="timer-circle-svg" viewBox="0 0 220 220">
+                                <circle cx="110" cy="110" r="95" class="timer-circle-bg" />
+                                <circle cx="110" cy="110" r="95" class="timer-circle-fill" id="timer-progress-circle" />
+                            </svg>
+                            <div class="timer-countdown-readout" id="timer-time">05:00</div>
+                        </div>
+
+                        <div class="timer-controls">
+                            <button class="btn btn-secondary" id="btn-timer-cancel" style="display: none;">
+                                <span>Cancel</span>
+                            </button>
+                            <button class="btn btn-primary" id="btn-timer-start">
+                                <span>Start</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btn-timer-pause" style="display: none;">
+                                <span>Pause</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Configuration Options -->
+                    <div class="glass-card timer-config-card" id="timer-config-panel">
+                        <h3 class="card-title">Setup Custom Interval</h3>
+                        
+                        <!-- Quick Presets -->
+                        <div class="presets-section">
+                            <label class="section-label">Quick Presets</label>
+                            <div class="presets-grid">
+                                <button class="btn btn-preset" data-seconds="60">1 Min</button>
+                                <button class="btn btn-preset" data-seconds="300">5 Min</button>
+                                <button class="btn btn-preset" data-seconds="600">10 Min</button>
+                                <button class="btn btn-preset" data-seconds="1800">30 Min</button>
+                            </div>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <!-- Custom Selector Input -->
+                        <div class="custom-timer-section">
+                            <label class="section-label">Custom Duration</label>
+                            <div class="timer-selector-grid">
+                                <div class="picker-group">
+                                    <label for="timer-h">Hours</label>
+                                    <select id="timer-h" class="styled-select"></select>
+                                </div>
+                                <div class="picker-group">
+                                    <label for="timer-m">Minutes</label>
+                                    <select id="timer-m" class="styled-select"></select>
+                                </div>
+                                <div class="picker-group">
+                                    <label for="timer-s">Seconds</label>
+                                    <select id="timer-s" class="styled-select"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SETTINGS -->
+            <section class="tab-panel" id="tab-settings">
+                <div class="panel-header">
+                    <h2 class="panel-title">Preferences Dashboard</h2>
+                    <p class="panel-subtitle">Personalize core themes, audio volume, and visual features.</p>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Visual Customizer Card -->
+                    <div class="glass-card">
+                        <h3 class="card-title">Theme Canvas</h3>
+                        <p class="card-subtitle">Choose your visual color spectrum.</p>
+                        
+                        <div class="theme-picker-group">
+                            <button class="theme-option theme-opt-nebula active" data-theme="nebula" title="Nebula Purple">
+                                <span class="theme-preview"></span>
+                                <span class="theme-name">Nebula</span>
+                            </button>
+                            <button class="theme-option theme-opt-cyan" data-theme="cyan" title="Electric Cyan">
+                                <span class="theme-preview"></span>
+                                <span class="theme-name">Cyan</span>
+                            </button>
+                            <button class="theme-option theme-opt-sunset" data-theme="sunset" title="Sunset Rose">
+                                <span class="theme-preview"></span>
+                                <span class="theme-name">Sunset</span>
+                            </button>
+                            <button class="theme-option theme-opt-aurora" data-theme="aurora" title="Aurora Green">
+                                <span class="theme-preview"></span>
+                                <span class="theme-name">Aurora</span>
+                            </button>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <div class="toggle-option-row">
+                            <div class="toggle-text">
+                                <h4 class="toggle-title">Animated Background Ambient Glow</h4>
+                                <p class="toggle-desc">Smooth slow-motion shifting background colors.</p>
+                            </div>
+                            <div class="toggle-switch-wrapper">
+                                <label class="switch">
+                                    <input type="checkbox" id="animate-glow-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audio Customizer Card -->
+                    <div class="glass-card">
+                        <h3 class="card-title">Acoustics & Audio</h3>
+                        <p class="card-subtitle">Manage volume and preview premium sounds.</p>
+                        
+                        <div class="volume-slider-group">
+                            <div class="slider-labels">
+                                <span>Master Alarm Volume</span>
+                                <span id="volume-percent">80%</span>
+                            </div>
+                            <input type="range" id="master-volume" min="0" max="100" value="80" class="styled-slider">
+                        </div>
+
+                        <hr class="card-divider">
+                        
+                        <div class="synth-test-controls">
+                            <label class="section-label">Synthesizer Audition</label>
+                            <div class="audition-grid">
+                                <button class="btn btn-secondary btn-small" id="btn-test-chime">Play Chime</button>
+                                <button class="btn btn-secondary btn-small" id="btn-test-digital">Play Digital</button>
+                                <button class="btn btn-secondary btn-small" id="btn-test-melodic">Play Melodic</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MOBILE SIDEBAR NAVIGATION DRAWER OVERLAY -->
+    <div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+
+    <!-- ALARM RINGING FULLSCREEN MODAL -->
+    <div class="alarm-ring-modal-backdrop" id="alarm-ring-modal">
+        <div class="alarm-ring-card">
+            <div class="alarm-ringing-bell">
+                <svg viewBox="0 0 24 24" width="64" height="64" class="flashing-alarm-bell" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+            </div>
+            
+            <h2 class="alarm-modal-title">ALARM TRIGGERED</h2>
+            <div class="alarm-modal-time" id="alarm-triggered-time">07:30 AM</div>
+            <p class="alarm-modal-message" id="alarm-triggered-message">Wake up! Time to start the day!</p>
+            
+            <div class="alarm-modal-actions">
+                <button class="btn btn-secondary btn-large" id="btn-alarm-snooze">Snooze (5m)</button>
+                <button class="btn btn-danger btn-large" id="btn-alarm-dismiss">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Javascript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
